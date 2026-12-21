@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 
 export const runtime = 'nodejs';
 
-export const alt = 'Gran Rifa de Fin de Año — 100.000 Números';
+export const alt = 'Gran Rifa Familiar — Sorteo al completar el 80% de los números';
 export const size = {
   width: 1200,
   height: 630,
@@ -40,7 +40,7 @@ export default async function Image() {
             color: '#93c5fd',
           }}
         >
-          🎟️ Sorteo Solidario de Fin de Año • 31/12
+          🎟️ Sorteo al completar el 80% de los números
         </div>
         <div
           style={{
@@ -53,7 +53,7 @@ export default async function Image() {
             maxWidth: '1000px',
           }}
         >
-          Gran Rifa de Fin de Año
+          Gran Rifa Familiar
         </div>
         <div
           style={{

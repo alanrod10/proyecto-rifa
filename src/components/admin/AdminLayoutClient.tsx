@@ -125,7 +125,7 @@ export default function AdminLayoutClient({
 
             <a
               href="/flyer-gran-rifa.png"
-              download="Gran-Rifa-de-Fin-de-Ano.png"
+              download="Gran-Rifa-Familiar.png"
               title="Descargar Flyer Oficial en Alta Definición"
               className="text-xs text-amber-300 hover:text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1.5 rounded-lg border border-amber-500/30 flex items-center gap-1.5 transition font-semibold"
             >

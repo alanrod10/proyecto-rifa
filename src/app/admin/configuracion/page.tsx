@@ -42,11 +42,11 @@ interface SettingsData {
 export default function AdminConfiguracionPage() {
   const [formData, setFormData] = useState<SettingsData>({
     raffle_badge: '',
-    raffle_name: '',
+    raffle_name: 'Gran Rifa Familiar',
     raffle_description: '',
     ticket_price: '100',
     prizes: 'Premios a confirmar',
-    draw_date: 'Fecha del sorteo a confirmar',
+    draw_date: 'Sorteo al completar el 80% de los números',
     bank_alias: '',
     bank_cbu: '',
     bank_name: '',
@@ -257,11 +257,12 @@ export default function AdminConfiguracionPage() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Fecha y Hora del Sorteo (o «Fecha del sorteo a confirmar»)
+                Condición / Fecha del Sorteo (ej. «Sorteo al completar el 80% de los números»)
               </label>
               <textarea
                 name="draw_date"
                 rows={3}
+                placeholder="Sorteo al completar el 80% de los números"
                 value={formData.draw_date}
                 onChange={handleChange}
                 className="w-full px-3 py-2 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"

@@ -86,7 +86,7 @@ export async function getSettings(): Promise<SettingsMap> {
     public_reservations_enabled: 'true',
     max_numbers_per_order: String(DEFAULT_MAX_NUMBERS_PER_ORDER),
     max_pending_numbers_per_phone: String(DEFAULT_MAX_PENDING_NUMBERS_PER_PHONE),
-    rules_terms: '1. El valor de cada número es de ARS 100.\n2. Los pagos se reciben por transferencia bancaria o en efectivo coordinando con los administradores.\n3. Una vez realizada la reserva, contás con el plazo establecido para enviar el comprobante de pago antes de que el número sea liberado.\n4. El sorteo se realizará en la fecha a confirmar.',
+    rules_terms: DEFAULT_SETTINGS.rules_terms,
   };
 
   for (const row of res.rows) {

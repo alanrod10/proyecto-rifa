@@ -4,6 +4,8 @@
 -- ========================================================
 
 -- Tabla de Configuración Global del Sorteo
+-- Valores iniciales sembrados por scripts/init-db.mjs (ej. raffle_name = 'Gran Rifa Familiar',
+-- draw_date = 'Sorteo al completar el 80% de los números')
 CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL,

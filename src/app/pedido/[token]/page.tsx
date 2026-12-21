@@ -8,7 +8,12 @@ import Link from 'next/link';
 import {
   Ticket, CheckCircle, Clock, AlertCircle, XCircle, Copy, Share2, RefreshCw, ArrowLeft, Printer
 } from 'lucide-react';
-import { DEFAULT_CONTACT_PHONE, DEFAULT_CONTACT_PHONE_SECONDARY } from '@/lib/constants';
+import {
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_CONTACT_PHONE_SECONDARY,
+  DEFAULT_DRAW_CONDITION_SHORT,
+  DEFAULT_DRAW_CONDITION_FULL,
+} from '@/lib/constants';
 import {
   formatTicketNumber, formatCurrency, formatWhatsAppPhone, buildBuyerWhatsAppUrl
 } from '@/lib/utils';
@@ -119,14 +124,14 @@ export default function BuyerPrivateOrderPage() {
   const whatsappMsg =
     order.payment_method === 'cash'
       ? `¡Hola! Soy *${order.buyer_name}*.\n\n` +
-        `★ Tengo la reserva de la *${raffle.name || 'Gran Rifa de Fin de Año'}*:\n` +
+        `★ Tengo la reserva de la *${raffle.name || 'Gran Rifa Familiar'}*:\n` +
         `• *Código:* ${order.code}\n` +
         `• *Números (${order.numbers_count}):* ${formattedNumbers}\n` +
         `• *Total:* ${formatCurrency(order.total_amount)}\n` +
         `• *Método de pago:* En efectivo\n\n` +
         `► Me comunico para coordinar la entrega del dinero. ¡Muchas gracias!`
       : `¡Hola! Soy *${order.buyer_name}*.\n\n` +
-        `★ Tengo la reserva de la *${raffle.name || 'Gran Rifa de Fin de Año'}*:\n` +
+        `★ Tengo la reserva de la *${raffle.name || 'Gran Rifa Familiar'}*:\n` +
         `• *Código:* ${order.code}\n` +
         `• *Números (${order.numbers_count}):* ${formattedNumbers}\n` +
         `• *Total:* ${formatCurrency(order.total_amount)}\n` +
@@ -191,7 +196,7 @@ export default function BuyerPrivateOrderPage() {
               Ref: {order.code}
             </span>
           </div>
-          <h2 className="text-2xl font-black mt-2">{raffle.name}</h2>
+          <h2 className="text-2xl font-black mt-2">{raffle.name || 'Gran Rifa Familiar'}</h2>
           <p className="text-xs text-slate-300 mt-1">
             Titular: <strong className="text-white">{order.buyer_name}</strong> •{' '}
             {hasPrivateToken ? (
@@ -303,7 +308,8 @@ export default function BuyerPrivateOrderPage() {
           )}
 
           <div className="border-t border-slate-100 pt-4 space-y-2.5 text-xs text-slate-600">
-            <p><strong>Fecha del sorteo:</strong> {raffle.draw_date}</p>
+            <p><strong>Modalidad del sorteo:</strong> {raffle.draw_date || DEFAULT_DRAW_CONDITION_SHORT}</p>
+            <p className="text-slate-500 leading-relaxed">{DEFAULT_DRAW_CONDITION_FULL}</p>
             <div>
               <strong>Premios en juego:</strong>
               <div className="mt-1 p-2.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-700 whitespace-pre-line">
@@ -323,7 +329,7 @@ export default function BuyerPrivateOrderPage() {
             <p>
               <strong>Contacto Organización:</strong>{' '}
               <a
-                href={`https://wa.me/${formatWhatsAppPhone(phoneAlan)}?text=${encodeURIComponent(`¡Hola Alan! Te escribo por mi reserva *${order.code}* de la Gran Rifa de Fin de Año.`)}`}
+                href={`https://wa.me/${formatWhatsAppPhone(phoneAlan)}?text=${encodeURIComponent(`¡Hola Alan! Te escribo por mi reserva *${order.code}* de la Gran Rifa Familiar.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand-link font-semibold hover:underline"
@@ -332,7 +338,7 @@ export default function BuyerPrivateOrderPage() {
               </a>
               {' • '}
               <a
-                href={`https://wa.me/${formatWhatsAppPhone(phoneYilda)}?text=${encodeURIComponent(`¡Hola Yilda! Te escribo por mi reserva *${order.code}* de la Gran Rifa de Fin de Año.`)}`}
+                href={`https://wa.me/${formatWhatsAppPhone(phoneYilda)}?text=${encodeURIComponent(`¡Hola Yilda! Te escribo por mi reserva *${order.code}* de la Gran Rifa Familiar.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand-link font-semibold hover:underline"

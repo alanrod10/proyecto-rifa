@@ -40,7 +40,7 @@ export default function PaymentInstructions({
   const phoneYilda = settings?.contact_phone_secondary || DEFAULT_CONTACT_PHONE_SECONDARY;
   const formattedSuccessNums = orderSuccess.numbers.map(formatTicketNumber).join(', ');
 
-  const raffleTitle = settings?.raffle_name || 'Gran Rifa de Fin de Año';
+  const raffleTitle = settings?.raffle_name || 'Gran Rifa Familiar';
 
   const msg =
     orderSuccess.payment_method === 'cash'

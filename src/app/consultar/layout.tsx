@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Consultar Reserva | Gran Rifa de Fin de Año',
+  title: 'Consultar Reserva | Gran Rifa Familiar',
   robots: {
     index: false,
     follow: false,

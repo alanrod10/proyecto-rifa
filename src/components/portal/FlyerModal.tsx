@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { X, Download, ZoomIn, Sparkles, Share2 } from 'lucide-react';
+import { DEFAULT_DRAW_CONDITION_SHORT, DEFAULT_DRAW_CONDITION_FULL } from '@/lib/constants';
 
 interface FlyerModalProps {
   isOpen: boolean;
@@ -12,7 +13,7 @@ interface FlyerModalProps {
 export default function FlyerModal({
   isOpen,
   onClose,
-  title = 'Gran Rifa de Fin de Año',
+  title = 'Gran Rifa Familiar',
 }: FlyerModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -30,7 +31,7 @@ export default function FlyerModal({
       try {
         await navigator.share({
           title,
-          text: `¡Participá de la ${title}! Sorteo el 31/12. 20 premios increíbles a solo $100 el número.`,
+          text: `¡Participá de la ${title}! ${DEFAULT_DRAW_CONDITION_SHORT}. 20 premios increíbles a solo $100 el número.`,
           url: window.location.origin,
         });
       } catch {
@@ -65,7 +66,7 @@ export default function FlyerModal({
                 Flyer Oficial — {title}
               </h3>
               <p className="text-[11px] text-slate-400 truncate">
-                20 Premios • Sorteo 31/12 • $100 el número
+                20 Premios • {DEFAULT_DRAW_CONDITION_SHORT} • $100 el número
               </p>
             </div>
           </div>
@@ -92,30 +93,35 @@ export default function FlyerModal({
           </picture>
         </div>
 
-        {/* Footer con acciones */}
-        <div className="p-3 sm:p-4 bg-night-900/90 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
-          <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-            <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
-            <span>Resolución original alta definición</span>
-          </div>
+        {/* Footer con condición vigente y acciones */}
+        <div className="p-3 sm:p-4 bg-night-900/90 border-t border-white/10 space-y-2.5">
+          <p className="text-[11px] text-slate-300 leading-relaxed">
+            {DEFAULT_DRAW_CONDITION_FULL}
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
+              <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
+              <span>Resolución original alta definición</span>
+            </div>
 
-          <div className="flex items-center gap-2 ml-auto">
-            <button
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 text-xs bg-white/10 hover:bg-white/15 text-slate-200 px-3 py-2 rounded-xl border border-white/10 font-medium transition"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>Compartir</span>
-            </button>
+            <div className="flex items-center gap-2 ml-auto">
+              <button
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 text-xs bg-white/10 hover:bg-white/15 text-slate-200 px-3 py-2 rounded-xl border border-white/10 font-medium transition"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>Compartir</span>
+              </button>
 
-            <a
-              href="/flyer-gran-rifa.png"
-              download="Gran-Rifa-de-Fin-de-Ano.png"
-              className="inline-flex items-center gap-1.5 text-xs bg-brand-600 hover:bg-brand-500 text-white px-3.5 py-2 rounded-xl font-bold transition shadow-lg shadow-brand-950/40"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Descargar Flyer</span>
-            </a>
+              <a
+                href="/flyer-gran-rifa.png"
+                download="Gran-Rifa-Familiar.png"
+                className="inline-flex items-center gap-1.5 text-xs bg-brand-600 hover:bg-brand-500 text-white px-3.5 py-2 rounded-xl font-bold transition shadow-lg shadow-brand-950/40"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Descargar Flyer</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

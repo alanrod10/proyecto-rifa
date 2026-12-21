@@ -1,6 +1,6 @@
-# Proyecto RIFA — Sistema Integral de 100.000 Números
+# Proyecto RIFA — Gran Rifa Familiar (100.000 Números)
 
-Aplicación web completa, transaccional y moderna de **costo operativo ARS $0** para gestionar una rifa solidaria familiar de **100.000 números** (del `00001` al `100000`) a un valor inicial de **ARS 100 por número**, orientada a recaudar fondos para afrontar las cuotas de un lote familiar.
+Aplicación web completa, transaccional y moderna de **costo operativo ARS $0** para gestionar la **Gran Rifa Familiar** de **100.000 números** (del `00001` al `100000`) a un valor inicial de **ARS 100 por número** (*Sorteo al completar el 80% de los números*), orientada a recaudar fondos para afrontar las cuotas de un lote familiar.
 
 - **URL de Producción (Vercel):** [proyecto-rifa.vercel.app](https://proyecto-rifa.vercel.app/)
 - **Repositorio GitHub:** [github.com/alanrod10/proyecto-rifa](https://github.com/alanrod10/proyecto-rifa)
@@ -43,7 +43,7 @@ La venta masiva de 100.000 boletos de una rifa familiar presenta desafíos opera
    - **Solicitudes Web (`/admin/solicitudes`):** Búsqueda inteligente por número de rifa (tanto formato corto `7` como con ceros `00007`), validación de transferencias, confirmación en 1 clic y modal de confirmación seguro detallando la orden, comprador y lista de números a liberar.
    - **Directorio de Compradores (`/admin/compradores`):** Agrupación inteligente por número telefónico, unificación de nombres, balance histórico y botón de resumen unificado por WhatsApp.
    - **Gestor de Números (`/admin/numeros`):** Trazabilidad completa de cada número del 1 al 100.000 con estado y comprador vinculado.
-   - **Configuración en Vivo (`/admin/configuracion`):** Edición completa de los 3 encabezados (Insignia / Objetivo Solidario, Nombre de la Rifa, Descripción Solidaria), premios, fecha de sorteo, cuentas bancarias, teléfonos de contacto y respaldos.
+   - **Configuración en Vivo (`/admin/configuracion`):** Edición completa de los 3 encabezados (Insignia / Objetivo Solidario, Nombre de la Rifa — *Gran Rifa Familiar*, Descripción Solidaria), premios, condición/modalidad del sorteo (*Sorteo al completar el 80% de los números*), cuentas bancarias, teléfonos de contacto y respaldos.
    - **Auditoría (`/admin/auditoria`):** Registro cronológico inmutable de cada acción sensible realizada por cada administrador.
    - **Exportación:** Descarga de listados de pedidos, compradores y números en CSV compatible con Microsoft Excel.
 

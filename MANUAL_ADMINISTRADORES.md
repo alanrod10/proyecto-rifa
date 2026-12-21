@@ -1,5 +1,5 @@
 # Manual de Operación para Administradores
-## Proyecto RIFA (100.000 Números)
+## Gran Rifa Familiar (100.000 Números)
 
 Este manual está diseñado para **Alan** e **Yilda**, administradores del sistema, para guiar la operativa diaria de la rifa familiar desde cualquier teléfono celular o computadora.
 
@@ -88,8 +88,9 @@ Permite conocer el estado exacto de cualquiera de los 100.000 números:
 
 ### F. Modificación de Ajustes y Datos Bancarios (`/admin/configuracion`)
 Permite actualizar la información visible en el portal público sin necesidad de asistencia técnica:
+- **Nombre de la Rifa:** Título oficial visible en toda la plataforma (por defecto: *Gran Rifa Familiar*).
 - **Premios:** Texto con los premios que se sortearán (actualizable a medida que se definan).
-- **Fecha y Modalidad del Sorteo:** Explicación de cómo y cuándo se efectuará el sorteo.
+- **Condición / Fecha del Sorteo:** Explicación en texto libre de cómo y cuándo se efectuará el sorteo (por defecto: *Sorteo al completar el 80% de los números* — al alcanzar el 80% de los números vendidos se anuncia la fecha definitiva con previo aviso en la web y por WhatsApp).
 - **Datos de Transferencia Bancaria:** Alias, CBU, Banco y Nombre del Titular de la cuenta receptora.
 - **Teléfonos de Contacto de WhatsApp:**
   - Teléfono principal: Alan (`3884152040`).

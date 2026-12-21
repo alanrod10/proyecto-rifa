@@ -165,7 +165,7 @@ export default function AdminDashboardPage() {
         <div className="flex items-center flex-wrap gap-2">
           <a
             href="/flyer-gran-rifa.png"
-            download="Gran-Rifa-de-Fin-de-Ano.png"
+            download="Gran-Rifa-Familiar.png"
             className="inline-flex items-center gap-1.5 text-xs bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 border border-amber-300 font-bold px-3 py-2 rounded-xl transition shadow-sm"
           >
             <Download className="w-3.5 h-3.5 text-amber-700" />

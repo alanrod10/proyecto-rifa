@@ -18,16 +18,20 @@ export const DEFAULT_RESERVE_HOURS = 48;
 export const DEFAULT_MAX_NUMBERS_PER_ORDER = 2000;
 export const DEFAULT_MAX_PENDING_NUMBERS_PER_PHONE = 1000;
 
+export const DEFAULT_DRAW_CONDITION_SHORT = 'Sorteo al completar el 80% de los números';
+export const DEFAULT_DRAW_CONDITION_FULL =
+  'Al alcanzar el 80% de los números vendidos, anunciaremos la fecha definitiva del sorteo con previo aviso en la web y por WhatsApp. Todos los números reservados quedan registrados y participan sin vencimiento.';
+
 /** Valores por defecto de todas las configuraciones públicas y operativas. */
 export const DEFAULT_SETTINGS = {
   raffle_badge: 'Objetivo solidario: Pro Terreno Familiar',
-  raffle_name: 'Gran Rifa de Fin de Año',
+  raffle_name: 'Gran Rifa Familiar',
   raffle_description:
     'Rifa solidaria familiar de 100.000 números para pagar las cuotas de nuestro lote.',
   ticket_price: DEFAULT_TICKET_PRICE,
   prizes:
     '1.° Freidora de aire\n2.° y 3.° Termos de 1.3 L\n4.° al 6.° Cajas de cubiertos x24\n7.° y 8.° Planchas de pelo\n9.° y 10.° Pavas eléctricas\n11.° Valija mediana de maquillaje\n12.° al 15.° Deliciosas tartas frutales\n16.° y 17.° Juegos de sábanas (2 plazas)\n18.° al 20.° Juegos de toallas',
-  draw_date: '31/12 — Víspera de Fin de Año',
+  draw_date: DEFAULT_DRAW_CONDITION_SHORT,
   bank_alias: '',
   bank_cbu: '',
   bank_name: '',
@@ -38,7 +42,7 @@ export const DEFAULT_SETTINGS = {
   public_reservations_enabled: true,
   max_numbers_per_order: DEFAULT_MAX_NUMBERS_PER_ORDER,
   max_pending_numbers_per_phone: DEFAULT_MAX_PENDING_NUMBERS_PER_PHONE,
-  rules_terms: '',
+  rules_terms: `1. El valor de cada número es de ARS 100.\n2. Los pagos se reciben por transferencia bancaria o en efectivo coordinando con los administradores.\n3. Una vez realizada la reserva, contás con el plazo establecido para enviar el comprobante de pago antes de que el número sea liberado.\n4. ${DEFAULT_DRAW_CONDITION_FULL}`,
 } as const;
 
 /** Tamaño máximo de cada bloque de variables en listas `IN (...)`. */

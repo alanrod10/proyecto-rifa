@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto';
 import type { Client, Transaction } from '@libsql/client';
-import { SQL_IN_CHUNK_SIZE } from '@/lib/constants';
+import { SQL_IN_CHUNK_SIZE, DEFAULT_DRAW_CONDITION_FULL } from '@/lib/constants';
 
 /**
  * Divide un arreglo en bloques de tamaño máximo `size` (por defecto 500 para listas SQL IN)
@@ -166,6 +166,7 @@ export function buildBuyerWhatsAppUrl(params: {
     `• *Estado:* ${statusLabel}\n` +
     `• *Tus Números (${params.numbers.length}):* ${formattedNums}\n` +
     `• *Monto Total:* ${formatCurrency(params.totalAmount)}\n\n` +
+    `• *Sorteo:* ${DEFAULT_DRAW_CONDITION_FULL}\n\n` +
     `► *Ver tu comprobante oficial aquí:*\n` +
     `${voucherUrl}\n\n` +
     `¡Muchas gracias por tu apoyo y mucha suerte! ✦`;
@@ -243,6 +244,7 @@ export function buildBuyerSummaryWhatsAppUrl(params: {
     }
   }
 
+  message += `\n*Sorteo:* ${DEFAULT_DRAW_CONDITION_FULL}\n`;
   message += `\n¡Muchísimas gracias por tu apoyo y el mayor de los éxitos! ✦`;
 
   return `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;

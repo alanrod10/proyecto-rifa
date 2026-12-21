@@ -29,7 +29,7 @@ export default function AdminFlyerCard() {
                 Flyer Oficial de Difusión
               </h3>
               <p className="text-xs text-slate-500">
-                Gran Rifa de Fin de Año • Sorteo 31/12
+                Gran Rifa Familiar • Sorteo al completar el 80% de los números
               </p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function AdminFlyerCard() {
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
                 href="/flyer-gran-rifa.png"
-                download="Gran-Rifa-de-Fin-de-Ano.png"
+                download="Gran-Rifa-Familiar.png"
                 className="inline-flex items-center gap-1.5 text-xs bg-brand-600 hover:bg-brand-700 text-white font-bold px-3.5 py-2 rounded-xl transition shadow-sm"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export default function AdminFlyerCard() {
 
               <a
                 href="/flyer-gran-rifa.webp"
-                download="Gran-Rifa-de-Fin-de-Ano.webp"
+                download="Gran-Rifa-Familiar.webp"
                 className="inline-flex items-center gap-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl transition border border-slate-200"
               >
                 <Download className="w-3.5 h-3.5 text-slate-500" />
@@ -119,7 +119,7 @@ export default function AdminFlyerCard() {
       <FlyerModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Gran Rifa de Fin de Año"
+        title="Gran Rifa Familiar"
       />
     </>
   );

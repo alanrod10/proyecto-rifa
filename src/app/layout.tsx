@@ -7,20 +7,20 @@ const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrai
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://proyecto-rifa.vercel.app'),
-  title: 'Gran Rifa de Fin de Año — 100.000 Números | Pro Terreno',
-  description: 'Portal oficial de la Gran Rifa de Fin de Año de 100.000 números. Consulta de números disponibles, reserva segura y comprobante digital.',
+  title: 'Gran Rifa Familiar — 100.000 Números | Pro Terreno',
+  description: 'Portal oficial de la Gran Rifa Familiar de 100.000 números. Sorteo al completar el 80% de los números. Consulta de números disponibles, reserva segura y comprobante digital.',
   openGraph: {
-    title: 'Gran Rifa de Fin de Año — 100.000 Números | Pro Terreno',
-    description: 'Portal oficial de la Gran Rifa de Fin de Año de 100.000 números. Consulta números disponibles y reserva online con comprobante digital.',
+    title: 'Gran Rifa Familiar — 100.000 Números | Pro Terreno',
+    description: 'Portal oficial de la Gran Rifa Familiar de 100.000 números. Sorteo al completar el 80% de los números. Consulta números disponibles y reserva online con comprobante digital.',
     url: 'https://proyecto-rifa.vercel.app',
-    siteName: 'Gran Rifa de Fin de Año',
+    siteName: 'Gran Rifa Familiar',
     locale: 'es_AR',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gran Rifa de Fin de Año — 100.000 Números | Pro Terreno',
-    description: 'Portal oficial de la Gran Rifa de Fin de Año de 100.000 números. Consulta números disponibles y reserva online con comprobante digital.',
+    title: 'Gran Rifa Familiar — 100.000 Números | Pro Terreno',
+    description: 'Portal oficial de la Gran Rifa Familiar de 100.000 números. Sorteo al completar el 80% de los números. Consulta números disponibles y reserva online con comprobante digital.',
   },
 };
 
