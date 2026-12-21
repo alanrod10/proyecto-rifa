@@ -3,8 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { BuyerItem, BuyerOrder } from '@/lib/types';
+import { DEFAULT_MAX_NUMBERS_PER_ORDER, DEFAULT_TICKET_PRICE } from '@/lib/constants';
 import { formatCurrency } from '@/lib/utils';
 import BuyerCard from '@/components/admin/BuyerCard';
+import QuickAddNumbersModal from '@/components/admin/QuickAddNumbersModal';
 
 export default function AdminCompradoresPage() {
   const [buyers, setBuyers] = useState<BuyerItem[]>([]);
@@ -15,12 +17,15 @@ export default function AdminCompradoresPage() {
   const [totalBuyers, setTotalBuyers] = useState(0);
 
   const [expandedBuyerId, setExpandedBuyerId] = useState<number | null>(null);
+  const [quickAddBuyer, setQuickAddBuyer] = useState<BuyerItem | null>(null);
+  const [unitPrice, setUnitPrice] = useState<number>(DEFAULT_TICKET_PRICE);
+  const [maxNumbersPerOrder, setMaxNumbersPerOrder] = useState<number>(DEFAULT_MAX_NUMBERS_PER_ORDER);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState<boolean>(false);
 
-  const fetchBuyers = async (customSearch?: string) => {
+  const fetchBuyers = async (customSearch?: string, silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       const query = customSearch !== undefined ? customSearch : search;
       const url = `/api/admin/buyers?page=${page}&limit=30&search=${encodeURIComponent(
         query.trim()
@@ -40,6 +45,18 @@ export default function AdminCompradoresPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.settings?.ticket_price) setUnitPrice(Number(data.settings.ticket_price));
+        if (data?.settings?.max_numbers_per_order) {
+          setMaxNumbersPerOrder(Number(data.settings.max_numbers_per_order));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -271,6 +288,7 @@ export default function AdminCompradoresPage() {
                 onToggleExpand={() =>
                   setExpandedBuyerId(expandedBuyerId === buyer.id ? null : buyer.id)
                 }
+                onQuickAddNumbers={(b) => setQuickAddBuyer(b)}
                 onDeleteBuyer={handleDeleteBuyer}
                 onDeleteOrder={handleDeleteOrder}
                 onTogglePaymentMethod={handleTogglePaymentMethod}
@@ -304,6 +322,18 @@ export default function AdminCompradoresPage() {
           </div>
         </div>
       </div>
+
+      <QuickAddNumbersModal
+        buyer={quickAddBuyer}
+        unitPrice={unitPrice}
+        maxNumbersPerOrder={maxNumbersPerOrder}
+        onClose={() => setQuickAddBuyer(null)}
+        onSuccess={(msg) => {
+          setQuickAddBuyer(null);
+          setFeedback(msg);
+          fetchBuyers(undefined, true);
+        }}
+      />
     </div>
   );
 }

@@ -12,14 +12,21 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { buyer_name, buyer_phone, payment_method, is_paid, numbers, notes } = body;
+    const { buyer_id, buyer_name, buyer_phone, payment_method, is_paid, numbers, notes } = body;
 
-    if (!buyer_name || typeof buyer_name !== 'string' || buyer_name.trim().length < 2) {
+    const parsedBuyerId =
+      buyer_id !== undefined && buyer_id !== null && String(buyer_id).trim() !== ''
+        ? Number(buyer_id)
+        : null;
+    const hasExplicitBuyerId =
+      parsedBuyerId !== null && Number.isInteger(parsedBuyerId) && parsedBuyerId > 0;
+
+    if (!hasExplicitBuyerId && (!buyer_name || typeof buyer_name !== 'string' || buyer_name.trim().length < 2)) {
       return NextResponse.json({ error: 'Nombre de comprador requerido' }, { status: 400 });
     }
 
     const cleanPhone = cleanPhoneNumber(buyer_phone || '');
-    if (!cleanPhone || cleanPhone.length < 6) {
+    if (!hasExplicitBuyerId && (!cleanPhone || cleanPhone.length < 6)) {
       return NextResponse.json({ error: 'Número de celular requerido' }, { status: 400 });
     }
 
@@ -99,29 +106,58 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // 2. Comprador
+      // 2. Comprador (asociación exacta por buyer_id si se provee, o por teléfono normalizado)
       let buyerId: number;
-      const existingBuyer = await tx.execute({
-        sql: 'SELECT id, name FROM buyers WHERE phone = ? LIMIT 1',
-        args: [cleanPhone],
-      });
+      let resolvedBuyerName = typeof buyer_name === 'string' ? buyer_name.trim() : '';
+      let resolvedBuyerPhone = cleanPhone;
 
-      if (existingBuyer.rows.length > 0) {
-        buyerId = Number(existingBuyer.rows[0].id);
-        const currentName = String(existingBuyer.rows[0].name || '').trim();
-        // Conservar en el directorio principal el nombre más completo si el nuevo es más largo
-        if (buyer_name.trim().length > currentName.length) {
+      if (hasExplicitBuyerId) {
+        const byIdRes = await tx.execute({
+          sql: 'SELECT id, name, phone FROM buyers WHERE id = ? LIMIT 1',
+          args: [parsedBuyerId],
+        });
+
+        if (byIdRes.rows.length === 0) {
+          await tx.rollback();
+          return NextResponse.json({ error: 'Comprador seleccionado no encontrado' }, { status: 404 });
+        }
+
+        buyerId = Number(byIdRes.rows[0].id);
+        const currentName = String(byIdRes.rows[0].name || '').trim();
+        const currentPhone = String(byIdRes.rows[0].phone ?? '').trim();
+
+        if (!resolvedBuyerName || resolvedBuyerName.length < 2) {
+          resolvedBuyerName = currentName;
+        } else if (resolvedBuyerName.length > currentName.length) {
           await tx.execute({
             sql: 'UPDATE buyers SET name = ? WHERE id = ?',
-            args: [buyer_name.trim(), buyerId],
+            args: [resolvedBuyerName, buyerId],
           });
         }
+        resolvedBuyerPhone = currentPhone || cleanPhone;
       } else {
-        const insertBuyer = await tx.execute({
-          sql: 'INSERT INTO buyers (name, phone) VALUES (?, ?)',
-          args: [buyer_name.trim(), cleanPhone],
+        const existingBuyer = await tx.execute({
+          sql: 'SELECT id, name FROM buyers WHERE phone = ? LIMIT 1',
+          args: [cleanPhone],
         });
-        buyerId = Number(insertBuyer.lastInsertRowid);
+
+        if (existingBuyer.rows.length > 0) {
+          buyerId = Number(existingBuyer.rows[0].id);
+          const currentName = String(existingBuyer.rows[0].name || '').trim();
+          // Conservar en el directorio principal el nombre más completo si el nuevo es más largo
+          if (resolvedBuyerName.length > currentName.length) {
+            await tx.execute({
+              sql: 'UPDATE buyers SET name = ? WHERE id = ?',
+              args: [resolvedBuyerName, buyerId],
+            });
+          }
+        } else {
+          const insertBuyer = await tx.execute({
+            sql: 'INSERT INTO buyers (name, phone) VALUES (?, ?)',
+            args: [resolvedBuyerName, cleanPhone],
+          });
+          buyerId = Number(insertBuyer.lastInsertRowid);
+        }
       }
 
       // 3. Crear orden directa
@@ -134,8 +170,8 @@ export async function POST(request: NextRequest) {
         args: [
           orderCode,
           buyerId,
-          buyer_name.trim(),
-          cleanPhone,
+          resolvedBuyerName,
+          resolvedBuyerPhone,
           payment_method || 'cash',
           status,
           unitPrice,
@@ -183,7 +219,8 @@ export async function POST(request: NextRequest) {
         {
           order_id: orderId,
           code: orderCode,
-          buyer_name: buyer_name.trim(),
+          buyer_id: buyerId,
+          buyer_name: resolvedBuyerName,
           numbers_count: uniqueNumbers.length,
           is_paid,
           total_amount: totalAmount,

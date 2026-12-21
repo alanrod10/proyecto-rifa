@@ -3,16 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  Users,
-  Phone,
-  Ticket,
-  Copy,
-  ExternalLink,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle,
-  Trash2,
-  ArrowLeftRight,
+  Users, Phone, Ticket, Copy, ExternalLink, ChevronDown, ChevronUp,
+  CheckCircle, Trash2, ArrowLeftRight, Plus,
 } from 'lucide-react';
 import { BuyerItem, BuyerOrder } from '@/lib/types';
 import {
@@ -30,6 +22,7 @@ interface BuyerCardProps {
   isExpanded: boolean;
   actionLoading: boolean;
   onToggleExpand: () => void;
+  onQuickAddNumbers: (buyer: BuyerItem) => void;
   onDeleteBuyer: (buyer: BuyerItem) => void;
   onDeleteOrder: (ord: BuyerOrder, buyerName: string) => void;
   onTogglePaymentMethod: (ord: BuyerOrder, buyerName: string) => void;
@@ -41,6 +34,7 @@ export default function BuyerCard({
   isExpanded,
   actionLoading,
   onToggleExpand,
+  onQuickAddNumbers,
   onDeleteBuyer,
   onDeleteOrder,
   onTogglePaymentMethod,
@@ -147,6 +141,17 @@ export default function BuyerCard({
               </span>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => onQuickAddNumbers(buyer)}
+            disabled={actionLoading}
+            className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm"
+            title="Agregar nuevos números a este comprador sin volver a cargar sus datos"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Agregar números</span>
+          </button>
 
           {buyer.orders && buyer.orders.length > 0 && (
             <a
