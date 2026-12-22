@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto';
 import type { Client, Transaction } from '@libsql/client';
-import { SQL_IN_CHUNK_SIZE, DEFAULT_DRAW_CONDITION_FULL } from '@/lib/constants';
+import { SQL_IN_CHUNK_SIZE } from '@/lib/constants';
 
 /**
  * Divide un arreglo en bloques de tamaño máximo `size` (por defecto 500 para listas SQL IN)
@@ -128,6 +128,9 @@ export function formatWhatsAppPhone(phone: string): string {
   return `549${clean}`;
 }
 
+const WHATSAPP_DRAW_NOTICE =
+  'Al completar el 80% de los números vendidos avisaremos la fecha por web y WhatsApp. Tus números confirmados no vencen.';
+
 /**
  * Construye el enlace de WhatsApp hacia el comprador con el mensaje completo del comprobante digital pre-escrito
  */
@@ -148,28 +151,29 @@ export function buildBuyerWhatsAppUrl(params: {
       ? window.location.origin
       : 'https://proyecto-rifa.vercel.app');
   const voucherUrl = `${baseOrigin}/pedido/${params.privateToken}`;
-  const formattedNums = (params.numbers || []).map(formatTicketNumber).join(', ');
-  const statusLabel =
+  const nums = params.numbers || [];
+  const formattedNums = nums.map(formatTicketNumber).join(', ');
+  const compactTotal = formatCurrency(params.totalAmount).replace(/\$\s+/u, '$');
+  const statusLine =
     params.paymentStatus === 'paid'
-      ? '✓ *PAGO CONFIRMADO* (¡Ya estás participando!)'
+      ? 'Tu pago ya está confirmado (¡ya estás participando! ✓)'
       : params.paymentStatus === 'pending'
-      ? '• *RESERVA PENDIENTE DE PAGO*'
+      ? 'Tu reserva está pendiente de pago (tenés 48 hs para enviar el comprobante).'
       : params.paymentStatus === 'expired'
-      ? '✗ *RESERVA VENCIDA*'
-      : '✗ *RESERVA CANCELADA*';
+      ? 'Tu reserva está vencida (el plazo de pago expiró).'
+      : 'Tu reserva fue cancelada.';
 
   const message =
     `★ *GRAN RIFA FAMILIAR* ★\n\n` +
     `¡Hola ${params.buyerName}!\n` +
-    `Te compartimos el comprobante de tu reserva:\n\n` +
-    `• *Código de Reserva:* ${params.orderCode}\n` +
-    `• *Estado:* ${statusLabel}\n` +
-    `• *Tus Números (${params.numbers.length}):* ${formattedNums}\n` +
-    `• *Monto Total:* ${formatCurrency(params.totalAmount)}\n\n` +
-    `• *Sorteo:* ${DEFAULT_DRAW_CONDITION_FULL}\n\n` +
-    `► *Ver tu comprobante oficial aquí:*\n` +
+    `${statusLine}\n\n` +
+    `- *Código:* ${params.orderCode}\n` +
+    `- *Tus Números (${nums.length}):* ${formattedNums}\n` +
+    `- *Total:* ${compactTotal}\n\n` +
+    `*Sorteo:* ${WHATSAPP_DRAW_NOTICE}\n\n` +
+    `► *Comprobante oficial:*\n` +
     `${voucherUrl}\n\n` +
-    `¡Muchas gracias por tu apoyo y mucha suerte! ✦`;
+    `¡Gracias por tu apoyo y mucha suerte! ✦`;
 
   return `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
 }
@@ -218,17 +222,19 @@ export function buildBuyerSummaryWhatsAppUrl(params: {
   }
 
   if (paidList.length > 0) {
+    const compactPaid = formatCurrency(params.totalPaidAmount).replace(/\$\s+/u, '$');
     message +=
       `\n✓ *Confirmados y Pagados (${paidList.length}):*\n` +
       `   • Números: ${paidList.map(formatTicketNumber).join(', ')}\n` +
-      `   • Total pagado: ${formatCurrency(params.totalPaidAmount)}\n`;
+      `   • Total pagado: ${compactPaid}\n`;
   }
 
   if (pendingList.length > 0) {
+    const compactPending = formatCurrency(params.totalPendingAmount).replace(/\$\s+/u, '$');
     message +=
       `\n• *Pendientes de Pago (${pendingList.length}):*\n` +
       `   • Números: ${pendingList.map(formatTicketNumber).join(', ')}\n` +
-      `   • Importe pendiente: ${formatCurrency(params.totalPendingAmount)}\n`;
+      `   • Importe pendiente: ${compactPending}\n`;
   }
 
   const activeOrders = (params.orders || []).filter(
@@ -244,8 +250,8 @@ export function buildBuyerSummaryWhatsAppUrl(params: {
     }
   }
 
-  message += `\n*Sorteo:* ${DEFAULT_DRAW_CONDITION_FULL}\n`;
-  message += `\n¡Muchísimas gracias por tu apoyo y el mayor de los éxitos! ✦`;
+  message += `\n*Sorteo:* ${WHATSAPP_DRAW_NOTICE}\n`;
+  message += `\n¡Gracias por tu apoyo y mucha suerte! ✦`;
 
   return `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
 }
