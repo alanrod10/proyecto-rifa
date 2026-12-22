@@ -7,10 +7,10 @@ const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrai
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://proyecto-rifa.vercel.app'),
-  title: 'Gran Rifa Familiar — 100.000 Números | Pro Terreno',
+  title: 'Gran Rifa Familiar — 20 Premios',
   description: 'Portal oficial de la Gran Rifa Familiar de 100.000 números. Sorteo al completar el 80% de los números. Consulta de números disponibles, reserva segura y comprobante digital.',
   openGraph: {
-    title: 'Gran Rifa Familiar — 100.000 Números | Pro Terreno',
+    title: 'Gran Rifa Familiar — 20 Premios',
     description: 'Portal oficial de la Gran Rifa Familiar de 100.000 números. Sorteo al completar el 80% de los números. Consulta números disponibles y reserva online con comprobante digital.',
     url: 'https://proyecto-rifa.vercel.app',
     siteName: 'Gran Rifa Familiar',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gran Rifa Familiar — 100.000 Números | Pro Terreno',
+    title: 'Gran Rifa Familiar — 20 Premios',
     description: 'Portal oficial de la Gran Rifa Familiar de 100.000 números. Sorteo al completar el 80% de los números. Consulta números disponibles y reserva online con comprobante digital.',
   },
 };
